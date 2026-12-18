@@ -86,6 +86,7 @@ Every piece of content in Probatio is derived from real sources. Papers come fro
 
 ### Intro Film & Overview
 - 2560×1440, 60 fps, 32-second landing film embedded as a full-screen startup intro with **Skip intro**, **Esc** shortcut, sound toggle and progress bar.
+- Professional male voice-over narration timed to the film's beats, mixed over the synthesized score with music ducking (integrated −15.7 LUFS, true peak −1.2 dBFS). The intro starts with sound where the browser allows it; otherwise it auto-unmutes in place or via the **Sound on** button.
 - While the intro plays, 3D rendering is paused so the film gets the full GPU.
 - Deep links (`/#research`, `#knowledge`, …) skip the intro; the Overview view embeds the same film.
 
@@ -110,7 +111,7 @@ Every piece of content in Probatio is derived from real sources. Papers come fro
 
 ### Interaction details
 - Pull the hanging cord to toggle light/dark themes; the top bar stays transparent while scrolling.
-- Web Audio UI sound layer (no speech/voice), custom cursor with haptic feedback rings, hold-to-confirm destructive actions.
+- Web Audio UI sound layer (UI clicks only — narration lives solely in the intro film), custom cursor with haptic feedback rings, hold-to-confirm destructive actions.
 - Fully responsive layout, including a 390 px mobile view with touch-friendly hit areas.
 
 <p align="center"><img src="docs/screenshots/10-mobile.png" alt="Probatio on mobile" width="300" /></p>
@@ -182,7 +183,7 @@ Verified on 2026-12-18 against the local production build with Playwright (Chrom
 
 | Suite | Result | Coverage |
 | --- | --- | --- |
-| Intro film | **10 / 10** | overlay at startup, 2560×1440 60 fps source playing, 3D render paused during intro, sound toggle, Skip, Esc, render resumes, deep links skip |
+| Intro film | **12 / 12** | overlay at startup, 2560×1440 60 fps source playing, 3D render paused during intro, voice-over starts unmuted (with muted fallback), sound toggle flips state and label, Skip, Esc, render resumes, deep links skip |
 | Kill switch | **19 / 19** | hold-to-confirm engage, running task cancelled, no task running, bots powered down, halted UI, audit entry, in-flight workflow cancelled, all 7 workflow entry points blocked, no tasks created while blocked, scheduler + autopilot frozen across ticks and reload, release restores workflows + bots, audit card engage/resume, topbar click release |
 | FX & layout | **31 / 31** | pull-cord theme, sound mute/unmute, no speech, transparent topbar, cursor states, overview film embed, agent click selection, 390 px mobile layout + cord toggle |
 | Core e2e flows | **14 / 14** | command center, learning roadmap, real research brief, verification, knowledge graph, quiz + grading + review, automation monitor, approval + evidence brief export, kill switch halt/resume, settings, mobile views |
