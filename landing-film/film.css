@@ -1,0 +1,847 @@
+@import url("../fonts.css");
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html,
+body {
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #0d0c09;
+}
+#viewport {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0d0c09;
+}
+#stage {
+  width: 1920px;
+  height: 1080px;
+  position: relative;
+  overflow: hidden;
+  background: #f4f2ec;
+  font-family: "Inter", sans-serif;
+  color: #17150f;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+  transform-origin: top left;
+}
+.layer {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.abs {
+  position: absolute;
+}
+.sg {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-weight: 700;
+}
+.it {
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+}
+.mono {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+.dots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(23, 21, 15, 0.11) 1.3px, transparent 1.5px);
+  background-size: 26px 26px;
+}
+.dots.dark {
+  background-image: radial-gradient(rgba(244, 242, 236, 0.09) 1.3px, transparent 1.5px);
+}
+.grain {
+  position: absolute;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.55;
+  background-repeat: repeat;
+}
+.vig {
+  position: absolute;
+  inset: 0;
+  z-index: 101;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 48%, transparent 50%, rgba(10, 9, 6, 0.46) 100%);
+  opacity: 0.22;
+}
+.flash {
+  position: absolute;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: #f7f4ec;
+  opacity: 0;
+}
+.mask {
+  overflow: hidden;
+}
+.mask .in {
+  display: inline-block;
+  will-change: transform;
+}
+.word {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.12em;
+  margin-bottom: -0.12em;
+}
+.word > span {
+  display: inline-block;
+  will-change: transform;
+}
+
+/* ---------------- chips ---------------- */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid #17150f;
+  border-radius: 999px;
+  padding: 12px 22px 12px 18px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #17150f;
+  background: rgba(255, 253, 249, 0.86);
+  white-space: nowrap;
+}
+.chip i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--c, #e0613e);
+  flex: none;
+}
+.wchip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid rgba(244, 242, 236, 0.3);
+  border-radius: 999px;
+  padding: 11px 20px 11px 16px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f4f2ec;
+  background: rgba(244, 242, 236, 0.1);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+.wchip i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--c, #e0613e);
+  flex: none;
+}
+
+/* ---------------- ACT 1 cold open ---------------- */
+#cold {
+  background: #12110d;
+  z-index: 50;
+}
+#coldCenter {
+  position: absolute;
+  left: 960px;
+  top: 452px;
+  width: 0;
+  height: 0;
+  transform-origin: 0 0;
+}
+.cpulse {
+  position: absolute;
+  left: -34px;
+  top: -34px;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  border: 2px solid rgba(224, 97, 62, 0.85);
+  opacity: 0;
+}
+#coldWord {
+  position: absolute;
+  left: 0;
+  top: 626px;
+  width: 1920px;
+  text-align: center;
+  font-size: 84px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #f4f2ec;
+  white-space: nowrap;
+}
+#coldWord span {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+#coldKick {
+  position: absolute;
+  left: 0;
+  top: 748px;
+  width: 1920px;
+  text-align: center;
+  font-size: 15px;
+  letter-spacing: 0.5em;
+  color: rgba(244, 242, 236, 0.62);
+}
+#coldMeta {
+  position: absolute;
+  left: 0;
+  bottom: 88px;
+  width: 1920px;
+  display: flex;
+  justify-content: center;
+  gap: 28px;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.28em;
+  color: rgba(244, 242, 236, 0.56);
+}
+#coldMeta b {
+  font-weight: 600;
+  color: #e0613e;
+}
+#coldScan {
+  position: absolute;
+  left: 0;
+  top: 540px;
+  width: 640px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(224, 97, 62, 0.9), transparent);
+  opacity: 0;
+}
+
+/* ---------------- ACT 2 title ---------------- */
+#title {
+  z-index: 40;
+}
+#tGlow {
+  position: absolute;
+  right: -220px;
+  top: -300px;
+  width: 1200px;
+  height: 1200px;
+  background: radial-gradient(circle, rgba(224, 97, 62, 0.17), rgba(224, 97, 62, 0) 62%);
+}
+#tOrbit {
+  position: absolute;
+  left: 1420px;
+  top: 468px;
+  overflow: visible;
+}
+#tKick {
+  position: absolute;
+  left: 112px;
+  top: 102px;
+  font-size: 14px;
+  color: #d24f2c;
+}
+#tL1 {
+  position: absolute;
+  left: 104px;
+  top: 218px;
+  height: 186px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 162px;
+  line-height: 182px;
+  letter-spacing: -0.028em;
+  color: #17150f;
+  white-space: nowrap;
+}
+#tL2 {
+  position: absolute;
+  left: 104px;
+  top: 392px;
+  height: 190px;
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: 162px;
+  line-height: 188px;
+  letter-spacing: -0.032em;
+  color: #e0613e;
+  white-space: nowrap;
+}
+#tUnder {
+  position: absolute;
+  left: 112px;
+  top: 596px;
+  overflow: visible;
+}
+#tSub {
+  position: absolute;
+  left: 112px;
+  top: 646px;
+  font-size: 30px;
+  font-weight: 600;
+  color: #2a261d;
+  letter-spacing: -0.005em;
+}
+#tPara {
+  position: absolute;
+  left: 112px;
+  top: 700px;
+  width: 760px;
+  font-size: 19px;
+  line-height: 1.55;
+  color: #5b5546;
+}
+#tChips {
+  position: absolute;
+  left: 112px;
+  top: 812px;
+  display: flex;
+  gap: 14px;
+}
+#tSide {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  font-size: 11px;
+  letter-spacing: 0.34em;
+  color: rgba(23, 21, 15, 0.46);
+  transform: translateY(-50%) rotate(90deg);
+  transform-origin: center;
+  white-space: nowrap;
+}
+#whip {
+  position: absolute;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0;
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(23, 21, 15, 0) 0px,
+    rgba(23, 21, 15, 0) 46px,
+    rgba(23, 21, 15, 0.07) 46px,
+    rgba(23, 21, 15, 0.07) 48px
+  );
+}
+
+/* ---------------- ACT 3 world ---------------- */
+#world {
+  background: #12110d;
+  z-index: 10;
+}
+.wshot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: none;
+}
+.wvid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+}
+.wgrad {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 13, 10, 0.9) 0%, rgba(14, 13, 10, 0.44) 30%, rgba(14, 13, 10, 0) 60%),
+    linear-gradient(to right, rgba(14, 13, 10, 0.5) 0%, rgba(14, 13, 10, 0) 52%);
+}
+.wtag {
+  position: absolute;
+  left: 110px;
+  top: 84px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(244, 242, 236, 0.94);
+  color: #17150f;
+  border-radius: 999px;
+  padding: 13px 22px 13px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.wtag i {
+  width: 10px;
+  height: 10px;
+  background: #e0613e;
+  border-radius: 2px;
+  display: block;
+}
+.widx {
+  position: absolute;
+  right: 110px;
+  top: 96px;
+  font-size: 13px;
+  letter-spacing: 0.26em;
+  color: rgba(244, 242, 236, 0.86);
+}
+.wbr {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-color: rgba(244, 242, 236, 0.55);
+  border-style: solid;
+  border-width: 0;
+}
+.wbr.tl {
+  left: 40px;
+  top: 40px;
+  border-left-width: 2px;
+  border-top-width: 2px;
+}
+.wbr.tr {
+  right: 40px;
+  top: 40px;
+  border-right-width: 2px;
+  border-top-width: 2px;
+}
+.wbr.bl {
+  left: 40px;
+  bottom: 40px;
+  border-left-width: 2px;
+  border-bottom-width: 2px;
+}
+.wbr.br {
+  right: 40px;
+  bottom: 40px;
+  border-right-width: 2px;
+  border-bottom-width: 2px;
+}
+.wtitle {
+  position: absolute;
+  left: 100px;
+  bottom: 190px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 98px;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #f7f4ec;
+  white-space: nowrap;
+}
+.wtitle em {
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  color: #f0875f;
+}
+.wsub {
+  position: absolute;
+  left: 110px;
+  bottom: 148px;
+  font-size: 20px;
+  font-weight: 500;
+  color: rgba(244, 242, 236, 0.84);
+}
+.wchips {
+  position: absolute;
+  left: 110px;
+  bottom: 78px;
+  display: flex;
+  gap: 12px;
+}
+
+/* ---------------- ACT 4 work ---------------- */
+#work {
+  z-index: 20;
+  background: #f4f2ec;
+}
+#workGlow {
+  position: absolute;
+  left: -260px;
+  bottom: -420px;
+  width: 1200px;
+  height: 1200px;
+  background: radial-gradient(circle, rgba(224, 97, 62, 0.12), rgba(224, 97, 62, 0) 62%);
+}
+.chapter {
+  position: absolute;
+  inset: 0;
+  display: none;
+}
+.cghost {
+  position: absolute;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 470px;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: transparent;
+  -webkit-text-stroke: 2px rgba(23, 21, 15, 0.15);
+  user-select: none;
+}
+.ctext {
+  position: absolute;
+  top: 0;
+  height: 1080px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 10px;
+}
+.ckick {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ac, #e0613e);
+}
+.ctitle {
+  margin-top: 22px;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 86px;
+  line-height: 1.02;
+  letter-spacing: -0.028em;
+  color: #17150f;
+}
+.ctitle .word {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+}
+.cbody {
+  margin-top: 26px;
+  font-size: 19px;
+  line-height: 1.58;
+  color: #554f41;
+  max-width: 620px;
+}
+.cchips {
+  margin-top: 30px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.win {
+  position: absolute;
+  width: 820px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #fffdf9;
+  border: 1px solid rgba(23, 21, 15, 0.22);
+  box-shadow: 0 34px 80px rgba(23, 21, 15, 0.17), 0 2px 0 rgba(23, 21, 15, 0.05);
+  will-change: transform;
+}
+.win-bar {
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: #f7f3ea;
+  border-bottom: 1px solid rgba(23, 21, 15, 0.1);
+  position: relative;
+  z-index: 3;
+}
+.win-bar i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: block;
+}
+.win-url {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: #6b6455;
+  background: #fffdf9;
+  border: 1px solid rgba(23, 21, 15, 0.12);
+  border-radius: 999px;
+  padding: 4px 16px;
+  white-space: nowrap;
+}
+.win-body {
+  position: relative;
+  height: 484px;
+  overflow: hidden;
+  background: #f4f2ec;
+}
+.win-vid {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 50%;
+}
+/* product clips keep the real app topbar at the top of the frame — crop it out */
+#cw0,
+#cw1,
+#cw2,
+#cw3,
+#c3-pip {
+  background: #f4f2ec;
+}
+#cw0 .win-body,
+#cw1 .win-body,
+#cw2 .win-body,
+#cw3 .win-body {
+  clip-path: inset(35px 0 0 0);
+}
+#c3-pip .win-body {
+  clip-path: inset(15px 0 0 0);
+}
+.pip {
+  position: absolute;
+  right: 100px;
+  top: 54px;
+  width: 410px;
+  border-radius: 13px;
+  overflow: hidden;
+  background: #fffdf9;
+  border: 1px solid rgba(23, 21, 15, 0.24);
+  box-shadow: 0 26px 60px rgba(23, 21, 15, 0.24);
+  z-index: 5;
+}
+.pip .win-bar {
+  height: 32px;
+  padding: 0 12px;
+}
+.pip .win-bar i {
+  width: 8px;
+  height: 8px;
+}
+.pip .win-url {
+  font-size: 10px;
+  padding: 2px 11px;
+}
+.pip .win-body {
+  height: 224px;
+}
+#rail {
+  position: absolute;
+  left: 0;
+  bottom: 42px;
+  width: 1920px;
+  display: flex;
+  justify-content: center;
+  gap: 34px;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(23, 21, 15, 0.34);
+}
+#rail span {
+  position: relative;
+  padding-bottom: 10px;
+  white-space: nowrap;
+}
+#rail span b {
+  font-weight: 700;
+  color: inherit;
+  margin-right: 6px;
+}
+#rail span.on {
+  color: #17150f;
+}
+#rail span em {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  background: #e0613e;
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+}
+
+/* ---------------- ACT 5 montage ---------------- */
+#montage {
+  z-index: 30;
+  background: #12110d;
+  display: none;
+}
+.mshot {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  display: none;
+}
+.mtag {
+  position: absolute;
+  left: 110px;
+  bottom: 84px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: rgba(244, 242, 236, 0.94);
+  color: #17150f;
+  border-radius: 999px;
+  padding: 13px 22px 13px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.mtag i {
+  width: 10px;
+  height: 10px;
+  background: #e0613e;
+  border-radius: 2px;
+  display: block;
+}
+
+/* ---------------- ACT 6 finale ---------------- */
+#finale {
+  z-index: 15;
+}
+#finGlow1 {
+  position: absolute;
+  left: -220px;
+  bottom: -360px;
+  width: 1150px;
+  height: 1150px;
+  background: radial-gradient(circle, rgba(224, 97, 62, 0.15), rgba(224, 97, 62, 0) 62%);
+}
+#finGlow2 {
+  position: absolute;
+  right: -200px;
+  top: -320px;
+  width: 1100px;
+  height: 1100px;
+  background: radial-gradient(circle, rgba(59, 107, 255, 0.08), rgba(59, 107, 255, 0) 62%);
+}
+#finHead {
+  position: absolute;
+  left: 0;
+  top: 268px;
+  width: 1920px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 38px;
+}
+#finLogo {
+  width: 148px;
+  height: 148px;
+  flex: none;
+  will-change: transform;
+  filter: drop-shadow(0 18px 34px rgba(210, 79, 44, 0.28));
+}
+#finWord {
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 150px;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #17150f;
+  white-space: nowrap;
+  display: flex;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+#finWord span {
+  display: inline-block;
+  will-change: transform;
+}
+#finTag {
+  position: absolute;
+  left: 0;
+  top: 478px;
+  width: 1920px;
+  text-align: center;
+  font-family: "Space Grotesk", sans-serif;
+  font-weight: 700;
+  font-size: 78px;
+  line-height: 1.08;
+  letter-spacing: -0.026em;
+  color: #17150f;
+  white-space: nowrap;
+}
+#finTag em {
+  font-family: "Inter", sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  color: #e0613e;
+}
+#finSub {
+  position: absolute;
+  left: 0;
+  top: 610px;
+  width: 1920px;
+  text-align: center;
+  font-size: 23px;
+  font-weight: 500;
+  color: #5b5546;
+  letter-spacing: 0.01em;
+}
+#finPills {
+  position: absolute;
+  left: 0;
+  top: 690px;
+  width: 1920px;
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+#finCta {
+  position: absolute;
+  left: 50%;
+  top: 806px;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: #e0613e;
+  color: #fffdf9;
+  font-size: 19px;
+  font-weight: 600;
+  padding: 17px 36px;
+  border-radius: 999px;
+  box-shadow: 0 20px 46px rgba(210, 79, 44, 0.38);
+  white-space: nowrap;
+}
+#finRule {
+  position: absolute;
+  left: 110px;
+  top: 958px;
+  width: 1700px;
+  height: 1px;
+  background: rgba(23, 21, 15, 0.2);
+  transform-origin: 0 50%;
+}
+#finFootL,
+#finFootR {
+  position: absolute;
+  top: 982px;
+  font-size: 11px;
+  letter-spacing: 0.26em;
+  color: rgba(23, 21, 15, 0.52);
+}
+#finFootL {
+  left: 110px;
+}
+#finFootR {
+  right: 110px;
+}
+.fdot {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}

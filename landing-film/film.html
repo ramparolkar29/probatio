@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PROBATIO — Landing Film</title>
+    <link rel="stylesheet" href="../fonts.css" />
+    <link rel="stylesheet" href="film.css" />
+  </head>
+  <body>
+    <div id="viewport">
+      <div id="stage">
+        <!-- base cream world -->
+        <div class="layer" style="z-index: 1; background: #f4f2ec">
+          <div class="dots"></div>
+        </div>
+
+        <!-- ============ ACT 3 · WORLD 01 (real 3D command center) ============ -->
+        <div id="world" class="layer">
+          <div id="wCmd" class="wshot">
+            <video id="v-command" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad"></div>
+            <div class="wbr tl"></div>
+            <div class="wbr tr"></div>
+            <div class="wbr bl"></div>
+            <div class="wbr br"></div>
+            <div class="wtag" id="wCmdTag"><i></i><span>World 01 — The Command Center</span></div>
+            <div class="widx mono" id="wCmdIdx">01 / 03</div>
+            <div class="wtitle" id="wCmdTitle"></div>
+            <div class="wsub" id="wCmdSub"></div>
+            <div class="wchips" id="wCmdChips"></div>
+          </div>
+          <div id="wBrain" class="wshot">
+            <video id="v-brain" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad"></div>
+            <div class="wbr tl"></div>
+            <div class="wbr tr"></div>
+            <div class="wbr bl"></div>
+            <div class="wbr br"></div>
+            <div class="wtag" id="wBrainTag"><i></i><span>World 01 — Probatio Core</span></div>
+            <div class="widx mono" id="wBrainIdx">02 / 03</div>
+            <div class="wtitle" id="wBrainTitle"></div>
+            <div class="wsub" id="wBrainSub"></div>
+            <div class="wchips" id="wBrainChips"></div>
+          </div>
+          <div id="wShelf" class="wshot">
+            <video id="v-shelf" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad"></div>
+            <div class="wbr tl"></div>
+            <div class="wbr tr"></div>
+            <div class="wbr bl"></div>
+            <div class="wbr br"></div>
+            <div class="wtag" id="wShelfTag"><i></i><span>World 01 — Probatio Library</span></div>
+            <div class="widx mono" id="wShelfIdx">03 / 03</div>
+            <div class="wtitle" id="wShelfTitle"></div>
+            <div class="wsub" id="wShelfSub"></div>
+            <div class="wchips" id="wShelfChips"></div>
+          </div>
+        </div>
+
+        <!-- ============ ACT 6 · FINALE ============ -->
+        <div id="finale" class="layer">
+          <div id="finGlow1"></div>
+          <div id="finGlow2"></div>
+          <div id="finDots"></div>
+          <svg id="finRings" width="1600" height="1600" viewBox="-800 -800 1600 1600" style="position: absolute; left: 960px; top: 330px; margin: -800px 0 0 -800px; overflow: visible">
+            <ellipse id="fr1" cx="0" cy="0" rx="640" ry="250" fill="none" stroke="rgba(23,21,15,.11)" stroke-width="1.6" transform="rotate(-12)" />
+            <ellipse id="fr2" cx="0" cy="0" rx="520" ry="520" fill="none" stroke="rgba(23,21,15,.07)" stroke-width="1.6" stroke-dasharray="3 14" />
+            <ellipse id="fr3" cx="0" cy="0" rx="760" ry="330" fill="none" stroke="rgba(224,97,62,.3)" stroke-width="1.6" transform="rotate(8)" stroke-dasharray="6 16" />
+            <circle id="frSat1" r="10" fill="#e0613e" />
+            <circle id="frSat2" r="7" fill="#3b6bff" />
+          </svg>
+          <div id="finHead">
+            <svg id="finLogo" viewBox="0 0 24 24" aria-hidden="true">
+              <defs>
+                <linearGradient id="finLg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f08a63" />
+                  <stop offset="1" stop-color="#d24f2c" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="20" height="20" rx="6" fill="url(#finLg)" />
+              <ellipse cx="12" cy="12.6" rx="7.2" ry="3.2" fill="none" stroke="#fffdf9" stroke-width="1.5" transform="rotate(-24 12 12.6)" />
+              <circle cx="12" cy="12.6" r="2.1" fill="#fffdf9" />
+              <circle cx="18.1" cy="8.9" r="1.25" fill="#fffdf9" />
+            </svg>
+            <div id="finWord"></div>
+          </div>
+          <div id="finTag"></div>
+          <div id="finSub">Learn.&nbsp;&nbsp;Discover.&nbsp;&nbsp;Connect.&nbsp;&nbsp;Execute.</div>
+          <div id="finPills"></div>
+          <div id="finCta">Enter Command Center <span style="font-size: 22px; line-height: 0">→</span></div>
+          <div id="finRule"></div>
+          <div id="finFootL" class="mono">PROBATIO — AUTONOMOUS LEARNING &amp; RESEARCH INTELLIGENCE</div>
+          <div id="finFootR" class="mono">REAL SOURCES · REAL TASKS · REAL AUDIT</div>
+        </div>
+
+        <!-- ============ ACT 4 · WORLD 02 (real workspace views) ============ -->
+        <div id="work" class="layer">
+          <div id="workInner" style="position: absolute; inset: 0">
+            <div class="dots"></div>
+            <div id="workGlow"></div>
+            <div id="chapters"></div>
+            <div id="rail" class="mono"></div>
+          </div>
+        </div>
+
+        <!-- ============ ACT 5 · MONTAGE ============ -->
+        <div id="montage" class="layer">
+          <div class="mshot" id="m0">
+            <video id="v-m-brain" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad" style="opacity: 0.55"></div>
+            <div class="mtag"><i></i><span>Probatio Core</span></div>
+          </div>
+          <div class="mshot" id="m1">
+            <video id="v-m-shelf" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad" style="opacity: 0.55"></div>
+            <div class="mtag"><i></i><span>Probatio Library</span></div>
+          </div>
+          <div class="mshot" id="m2">
+            <video id="v-m-know" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad" style="opacity: 0.5"></div>
+            <div class="mtag"><i></i><span>Knowledge Graph</span></div>
+          </div>
+          <div class="mshot" id="m3">
+            <video id="v-m-over" class="wvid" muted playsinline preload="auto"></video>
+            <div class="wgrad" style="opacity: 0.5"></div>
+            <div class="mtag"><i></i><span>Overview</span></div>
+          </div>
+        </div>
+
+        <!-- ============ ACT 2 · TITLE ============ -->
+        <div id="title" class="layer">
+          <div id="tGlow"></div>
+          <svg id="tOrbit" width="980" height="980" viewBox="-490 -490 980 980">
+            <ellipse cx="0" cy="0" rx="430" ry="176" fill="none" stroke="rgba(23,21,15,.13)" stroke-width="1.6" transform="rotate(-24)" />
+            <circle cx="0" cy="0" r="300" fill="none" stroke="rgba(23,21,15,.09)" stroke-width="1.6" stroke-dasharray="3 12" />
+            <ellipse cx="0" cy="0" rx="356" ry="206" fill="none" stroke="rgba(224,97,62,.36)" stroke-width="1.6" transform="rotate(30)" />
+            <circle id="toSat1" r="11" fill="#e0613e" />
+            <circle id="toSat2" r="7.5" fill="#3b6bff" />
+            <circle id="toSat3" r="6" fill="#1fa055" />
+            <circle cx="0" cy="0" r="10" fill="#17150f" />
+            <circle cx="0" cy="0" r="24" fill="none" stroke="rgba(224,97,62,.55)" stroke-width="1.8" />
+          </svg>
+          <div id="tSide" class="mono">Landing Film — PROBATIO — 2026</div>
+          <div id="tInner" style="position: absolute; inset: 0">
+            <div id="tKick" class="mono">PROBATIO · AUTONOMOUS LEARNING &amp; RESEARCH INTELLIGENCE</div>
+            <div id="tL1"></div>
+            <div id="tL2"></div>
+            <svg id="tUnder" width="1020" height="30">
+              <path id="tUnderP" d="M4 18 C 250 5, 590 27, 1004 11" fill="none" stroke="#e0613e" stroke-width="5" stroke-linecap="round" />
+            </svg>
+            <div id="tSub">Learn.&nbsp;&nbsp;Discover.&nbsp;&nbsp;Connect.&nbsp;&nbsp;Execute.</div>
+            <div id="tPara">Six specialist agents under one orchestrator — every paper, roadmap, quiz and alert traces back to a real source.</div>
+            <div id="tChips"></div>
+          </div>
+        </div>
+
+        <!-- ============ ACT 1 · COLD OPEN ============ -->
+        <div id="cold" class="layer">
+          <div class="dots dark"></div>
+          <div id="coldGlow" style="position: absolute; left: 50%; top: 452px; width: 1200px; height: 1200px; margin: -600px 0 0 -600px; background: radial-gradient(circle, rgba(224, 97, 62, 0.22) 0%, rgba(224, 97, 62, 0.05) 38%, transparent 66%)"></div>
+          <div id="coldScan"></div>
+          <div id="coldCenter">
+            <div class="cpulse" id="coldPulse1"></div>
+            <div class="cpulse" id="coldPulse2"></div>
+            <svg id="coldRings" width="1400" height="1400" viewBox="-700 -700 1400 1400" style="position: absolute; left: -700px; top: -700px; overflow: visible">
+              <ellipse id="cr1" cx="0" cy="0" rx="300" ry="116" fill="none" stroke="rgba(244,242,236,.16)" stroke-width="1.6" transform="rotate(-24)" />
+              <circle id="cr2" cx="0" cy="0" r="480" fill="none" stroke="rgba(244,242,236,.09)" stroke-width="1.6" />
+              <ellipse id="cr3" cx="0" cy="0" rx="620" ry="268" fill="none" stroke="rgba(224,97,62,.4)" stroke-width="1.6" transform="rotate(-24)" stroke-dasharray="4 16" />
+            </svg>
+            <svg id="coldLogo" width="300" height="300" viewBox="0 0 24 24" style="position: absolute; left: -150px; top: -150px; overflow: visible">
+              <rect id="clRect" x="2" y="2" width="20" height="20" rx="6" fill="none" stroke="#e0613e" stroke-width="0.42" />
+              <ellipse id="clEll" cx="12" cy="12.6" rx="7.2" ry="3.2" fill="none" stroke="#f08a63" stroke-width="0.5" transform="rotate(-24 12 12.6)" />
+              <circle id="clDot" cx="12" cy="12.6" r="1.75" fill="#e0613e" />
+              <circle id="clSat" cx="18.1" cy="8.9" r="1.0" fill="#fffdf9" />
+            </svg>
+          </div>
+          <div id="coldWord"></div>
+          <div id="coldKick" class="mono">One Intelligence · Two Worlds</div>
+          <div id="coldMeta" class="mono">
+            <span><b>06</b> Specialist Agents</span><span style="opacity: 0.4">·</span>
+            <span><b>01</b> Orchestrator</span><span style="opacity: 0.4">·</span>
+            <span><b>Real</b> Sources Only</span>
+          </div>
+        </div>
+
+        <!-- global overlays -->
+        <div id="whip"></div>
+        <div id="flash" class="flash"></div>
+        <div id="grain" class="grain"></div>
+        <div id="vig" class="vig"></div>
+      </div>
+    </div>
+    <script type="module" src="film.js"></script>
+  </body>
+</html>

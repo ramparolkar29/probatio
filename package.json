@@ -1,0 +1,14 @@
+{
+  "name": "probatio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Probatio — One Intelligence. Two Worlds. An AI content command center with a 3D agent room, real research pipelines and a global kill switch.",
+  "type": "module",
+  "scripts": {
+    "dev": "python -m http.server 5177 --bind 127.0.0.1",
+    "start": "python -m http.server 5177 --bind 127.0.0.1"
+  },
+  "dependencies": {
+    "three": "^0.187.0"
+  }
+}

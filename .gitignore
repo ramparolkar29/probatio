@@ -1,0 +1,10 @@
+node_modules/
+server.log
+*.log
+demo-state.json
+.DS_Store
+Thumbs.db
+
+# Raw screen-capture clips for the landing-film pipeline (233 MB).
+# The rendered film is committed in media/orbit-landing.mp4.
+landing-film/clips/
