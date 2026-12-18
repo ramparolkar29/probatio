@@ -1,7 +1,7 @@
-/* Probatio cursor haptics — coral dot, lagging orbit ring with a circling
-   satellite, target brackets on interactive elements, and a tap ripple. */
+/* Probatio cursor haptics — coral dot, orbit ring with a spinning accent arc,
+   target brackets on interactive elements, and a tap ripple. */
 
-const INTERACTIVE = 'button, a, [role="button"], [data-view], [data-focus], summary, select, input[type="checkbox"], input[type="radio"], label.toggle, .tab, .pick, .swipe-row';
+const INTERACTIVE = 'button, a, [role="button"], button[data-view], [data-focus], summary, select, input[type="checkbox"], input[type="radio"], label.toggle, .tab, .pick, .swipe-row';
 const TEXTY = 'input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), textarea, [contenteditable="true"]';
 
 export function initCursor() {
@@ -131,9 +131,16 @@ export function initCursor() {
     if (x > -50) show(true);
   });
 
-  const loop = () => {
-    rx += (x - rx) * 0.2;
-    ry += (y - ry) * 0.2;
+  let last = performance.now();
+  const loop = (now) => {
+    const dt = Math.min(0.064, Math.max(0.001, (now - last) / 1000));
+    last = now;
+    // ~12 ms time constant: the ring stays with the pointer instead of trailing behind
+    const k = 1 - Math.exp(-dt / 0.012);
+    rx += (x - rx) * k;
+    ry += (y - ry) * k;
+    if (Math.abs(x - rx) < 0.05) rx = x;
+    if (Math.abs(y - ry) < 0.05) ry = y;
     ring.style.transform = `translate3d(${rx.toFixed(2)}px, ${ry.toFixed(2)}px, 0)`;
     requestAnimationFrame(loop);
   };
