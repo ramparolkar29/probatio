@@ -1,5 +1,6 @@
 import { store, esc, audit, timeAgo, fmtTime } from '../orbit/store.js';
 import { orchestrator } from '../orbit/orchestrator.js';
+import { COURSES } from '../orbit/catalog.js';
 import { sanitizeAssessments } from '../orbit/assess.js';
 import { sectionHead, emptyState, taskPill, fmtDur, downloadFile, toast, fieldFb } from './helpers.js';
 import { burstFromEl } from './fx.js';
@@ -253,7 +254,7 @@ export function renderSettings(root, ctx) {
       <ul class="rules">
         <li><b>OpenAlex REST API</b> — real searches, metadata, abstracts, retraction flags and citation counts fetched live from your browser.</li>
         <li><b>Crossref REST API</b> — real DOI resolution checks run by the Monitoring Agent for every paper with a DOI, and the automatic live search index used whenever OpenAlex is rate-limited.</li>
-        <li><b>Local reasoning</b> — summaries are extractive (verbatim abstract sentences); quizzes are cloze/recall items built from your saved content; roadmaps come from a curated catalog of 13 real official courses.</li>
+        <li><b>Local reasoning</b> — summaries are extractive (verbatim abstract sentences); quizzes are cloze/recall items built from your saved content; roadmaps come from a curated catalog of ${COURSES.length} real official courses.</li>
         <li><b>No backend, no telemetry</b> — state lives in this browser’s localStorage (key <code>orbit.state.v1</code>). An optional OpenAlex API key stays local. Scheduling runs only while the tab is open.</li>
         <li><b>Not connected</b> — sources without browser CORS support are not queried; there is no generative model writing claims, and no external export happens without an approval click.</li>
       </ul>

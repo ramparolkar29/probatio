@@ -6,7 +6,7 @@ import { sectionHead, emptyState, safeUrl, toast, fieldFb, skeletonCourses } fro
 import { burstFromEl } from './fx.js';
 
 const ui = { goal: '', busy: false, error: '' };
-const SUGGESTIONS = ['machine learning', 'deep learning', 'generative ai and agents', 'research methods', 'cloud and ai', 'computer science fundamentals'];
+const SUGGESTIONS = ['java', 'mern stack', 'python', 'data structures', 'web development', 'sql', 'machine learning', 'generative ai and agents', 'android', 'cybersecurity', 'cloud', 'research methods'];
 
 export function render(root, ctx) {
   const s = store.state;
@@ -18,7 +18,7 @@ export function render(root, ctx) {
   const nextUp = roadmap?.items.find((it) => !s.completions[it.courseId]?.done);
 
   const form = `<form class="goal-form" id="lh-form">
-      <input id="lh-goal" type="text" placeholder="e.g. machine learning, research methods, cloud and ai…" value="${esc(goalValue)}" maxlength="120" autocomplete="off" data-feedback="goal" />
+      <input id="lh-goal" type="text" placeholder="e.g. java, mern stack, python, machine learning, web development…" value="${esc(goalValue)}" maxlength="120" autocomplete="off" data-feedback="goal" />
       <button class="btn primary" type="submit" ${ui.busy ? 'disabled' : ''}>${ui.busy ? 'Building…' : 'Build roadmap'}</button>
       ${fieldFb('lh-goal')}
     </form>`;
@@ -38,10 +38,10 @@ export function render(root, ctx) {
     body += `<div class="card">
       ${emptyState(
         'No roadmap yet',
-        'Describe what you want to learn. The Learning Agent selects real, official courses from Probatio’s curated catalog, adds prerequisites and stages them into a weekly path.',
+        'Describe what you want to learn. The Learning Agent matches your goal against real, official courses in Probatio’s curated catalog and stages only those matches into a weekly path.',
         `<div class="chips center">${SUGGESTIONS.map((g) => `<button class="chip-btn" data-suggest="${esc(g)}">${esc(g)}</button>`).join('')}</div>`
       )}
-      <p class="footnote">Catalog: Kaggle Learn · Harvard CS50 · DeepLearning.AI (Coursera) · fast.ai · Microsoft Learn · AWS Skill Builder · MIT OpenCourseWare · The Open University. Probatio links out to providers; it does not host or resell courses.</p>
+      <p class="footnote">Catalog: freeCodeCamp · Harvard CS50 · The Odin Project · Kaggle Learn · Coursera (Duke, Stanford, UC San Diego, IBM, Google, University of London, DeepLearning.AI) · MongoDB University · MongoDB · Microsoft Learn · AWS Skill Builder · Google Cloud · MIT OpenCourseWare · fast.ai · Hugging Face · University of Helsinki · GitHub · TryHackMe · Android Developers · Apple Developer · React · Node.js · React Native · MDN Web Docs · javascript.info · LearnCpp.com · NeetCode · The Open University. Probatio links out to providers; it does not host or resell courses.</p>
     </div>`;
   } else {
     const stages = [];
@@ -136,7 +136,7 @@ export function render(root, ctx) {
   }
 
   root.innerHTML = `<div class="view view-learning">
-    ${sectionHead('LEARNING AGENT', 'Learning Hub', 'A goal becomes a staged roadmap of real courses — with prerequisites resolved and topics wired into your concept graph.', form)}
+    ${sectionHead('LEARNING AGENT', 'Learning Hub', 'A goal becomes a staged roadmap of real courses — matched strictly to your goal, with topics wired into your concept graph.', form)}
     ${body}
   </div>`;
 

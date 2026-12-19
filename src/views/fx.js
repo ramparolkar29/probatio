@@ -1,6 +1,7 @@
 import { store, esc, audit } from '../orbit/store.js';
 import { addNote, rebuildGraph } from '../orbit/knowledge.js';
 import { buildRoadmap } from '../orbit/learning.js';
+import { COURSE_BY_ID } from '../orbit/catalog.js';
 import { tokens } from '../orbit/text.js';
 import { toast } from './helpers.js';
 
@@ -559,12 +560,13 @@ function updateFeedback(el) {
       text = 'Type a goal — matching catalog courses preview appears as you type.';
     } else {
       const res = buildRoadmap(val);
-      const n = res.items?.length || 0;
-      if (res.matched) {
-        text = `Catalog match · ${n} real course${n === 1 ? '' : 's'} selected · ~${res.totalHours}h estimated`;
+      const items = res.items || [];
+      if (items.length) {
+        const titles = items.map((it) => COURSE_BY_ID[it.courseId]?.title).filter(Boolean);
+        text = `Matching ${items.length} course${items.length === 1 ? '' : 's'} · ${titles.slice(0, 2).join(' · ')}${titles.length > 2 ? ` +${titles.length - 2} more` : ''} · ~${res.totalHours}h`;
         state = 'ok';
       } else {
-        text = `No direct catalog match — a general foundation path of ${n} courses will be used.`;
+        text = `No course matches “${val}” — try java, mern, python, dsa, sql, web development, android, cloud or cybersecurity.`;
         state = 'warn';
       }
     }
