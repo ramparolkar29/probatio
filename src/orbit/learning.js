@@ -55,7 +55,7 @@ export function buildRoadmap(goal) {
   const scored = COURSES.map((c) => ({ c, score: scoreCourse(c, goalText, goalTokens) })).filter((x) => x.score > 0);
   if (!scored.length) {
     return {
-      error: `No catalog course matches “${cleanGoal}”. Try java, mern stack, python, data structures, sql, web development, android, cloud, cybersecurity or machine learning.`,
+      error: `No catalog course matches “${cleanGoal}”. Try java, python, go, rust, typescript, mern stack, data structures, sql, machine learning, cybersecurity or research paper.`,
     };
   }
   scored.sort((a, b) => b.score - a.score);

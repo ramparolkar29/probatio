@@ -566,7 +566,7 @@ function updateFeedback(el) {
         text = `Matching ${items.length} course${items.length === 1 ? '' : 's'} · ${titles.slice(0, 2).join(' · ')}${titles.length > 2 ? ` +${titles.length - 2} more` : ''} · ~${res.totalHours}h`;
         state = 'ok';
       } else {
-        text = `No course matches “${val}” — try java, mern, python, dsa, sql, web development, android, cloud or cybersecurity.`;
+        text = `No course matches “${val}” — try java, python, go, rust, typescript, mern, sql, machine learning or research paper.`;
         state = 'warn';
       }
     }
