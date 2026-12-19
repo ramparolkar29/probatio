@@ -11,7 +11,7 @@ function escapeRe(s) {
 
 function hasPhrase(text, phrase) {
   if (!phrase) return false;
-  return new RegExp(`(^|[^a-z0-9])${escapeRe(phrase)}([^a-z0-9]|$)`).test(text);
+  return new RegExp(`(^|[^a-z0-9.])${escapeRe(phrase)}([^a-z0-9.]|$)`).test(text);
 }
 
 function expandGoal(goal) {
@@ -26,7 +26,7 @@ function expandGoal(goal) {
 // Broad topics that appear across many courses — they still count, but far
 // less than a specific topic, so a query like "python programming" never
 // pulls in every course that merely teaches "programming".
-const GENERIC_TOPICS = new Set(['programming', 'basics', 'data', 'models']);
+const GENERIC_TOPICS = new Set(['programming', 'basics', 'data', 'models', 'design']);
 
 function scoreCourse(course, goalText, goalTokens) {
   let score = 0;

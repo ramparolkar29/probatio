@@ -41,7 +41,7 @@ export function render(root, ctx) {
         'Describe what you want to learn. The Learning Agent matches your goal against real, official courses in Probatio’s curated catalog and stages only those matches into a weekly path.',
         `<div class="chips center">${SUGGESTIONS.map((g) => `<button class="chip-btn" data-suggest="${esc(g)}">${esc(g)}</button>`).join('')}</div>`
       )}
-      <p class="footnote">Catalog: freeCodeCamp · Harvard CS50 · The Odin Project · Kaggle Learn · Coursera (Duke, Stanford, UC San Diego, IBM, Google, University of London, DeepLearning.AI) · MongoDB University · MongoDB · Microsoft Learn · AWS Skill Builder · Google Cloud · MIT OpenCourseWare · fast.ai · Hugging Face · University of Helsinki · GitHub · TryHackMe · Android Developers · Apple Developer · React · Node.js · React Native · MDN Web Docs · javascript.info · LearnCpp.com · NeetCode · The Open University. Probatio links out to providers; it does not host or resell courses.</p>
+      <p class="footnote">Catalog: freeCodeCamp · Harvard CS50 · The Odin Project · Kaggle Learn · Coursera (Duke, Stanford, UC San Diego, IBM, Google, University of London, CalArts, DeepLearning.AI) · MongoDB University · MongoDB · Microsoft Learn · AWS Skill Builder · Google Cloud · MIT OpenCourseWare · fast.ai · Hugging Face · Interaction Design Foundation · Figma · Flutter · three.js · University of Helsinki · GitHub · TryHackMe · Android Developers · Apple Developer · React · Node.js · React Native · MDN Web Docs · javascript.info · LearnCpp.com · NeetCode · The Open University. Probatio links out to providers; it does not host or resell courses.</p>
     </div>`;
   } else {
     const stages = [];
@@ -147,7 +147,7 @@ export function render(root, ctx) {
 
   root.querySelector('#lh-form')?.addEventListener('submit', async (e) => {
     e.preventDefault();
-    const goal = (ui.goal || '').trim();
+    const goal = (root.querySelector('#lh-goal')?.value || ui.goal || '').trim();
     if (!goal) {
       ui.error = 'Describe your learning goal first.';
       ctx.rerender();

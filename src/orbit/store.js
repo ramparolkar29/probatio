@@ -24,9 +24,13 @@ function load() {
     if (!raw) return blankState();
     const parsed = JSON.parse(raw);
     const base = blankState();
+    // Retired: old builds saved a "general foundation" filler roadmap when nothing matched the goal.
+    // Drop it so the user only ever sees courses that matched their search.
+    const roadmap = parsed.roadmap && parsed.roadmap.matched === false ? null : parsed.roadmap;
     return {
       ...base,
       ...parsed,
+      roadmap,
       profile: { ...base.profile, ...(parsed.profile || {}) },
       settings: { ...base.settings, ...(parsed.settings || {}) },
       autopilot: { ...base.autopilot, ...(parsed.autopilot || {}), runs: parsed.autopilot?.runs || [] },
