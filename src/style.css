@@ -5566,6 +5566,40 @@ textarea.fb-warn {
   stroke: rgba(224, 97, 62, 0.26);
 }
 
+#cord.is-straining .cord-thread,
+#cord.is-straining .cord-hi {
+  stroke: #e0613e;
+}
+
+#cord.is-straining .cord-shadow {
+  stroke: rgba(224, 97, 62, 0.34);
+}
+
+#cord.is-straining #themeBtn {
+  border-color: #e0613e;
+  transform: scale(1.1);
+  box-shadow: 0 8px 24px rgba(224, 97, 62, 0.5), 0 0 0 8px rgba(224, 97, 62, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+#cord.is-broken .cord-thread {
+  stroke: #e0613e;
+}
+
+#cord.is-broken .cord-hi {
+  stroke: rgba(255, 253, 249, 0.75);
+}
+
+#cord.is-broken .cord-shadow {
+  stroke: rgba(224, 97, 62, 0.18);
+}
+
+#cord.is-broken .cord-tag {
+  color: #fffdf9;
+  background: #17150f;
+  border-color: #e0613e;
+  opacity: 1;
+}
+
 .cord-knob {
   position: fixed;
   left: 0;
